@@ -1,6 +1,6 @@
 # TryHackMe – Splunk: Exploring SPL
 
-**Room:** [Splunk: Exploring SPL](https://tryhackme.com/room/splunkexploringspl)
+**Room:** [Splunk: Exploring SPL]
 **Tool:** Splunk (Search Processing Language)
 **Data:** `windowslogs` index (Windows Security and Sysmon events)
 **Status:** Completed
