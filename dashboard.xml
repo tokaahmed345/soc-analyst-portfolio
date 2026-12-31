@@ -1,0 +1,102 @@
+<dashboard version="1.1" refresh="300">
+  <label>Windows Attack Overview</label>
+  <description>Brute force, password spraying, persistence, lateral movement and log clearing on windows_logs</description>
+  <row>
+    <panel>
+      <title>Failed Logins by IP</title>
+      <chart>
+        <search>
+          <query>index=windows_logs EventCode=4625
+| stats count by src_ip
+| sort -count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="drilldown">none</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Failed Logins Over Time</title>
+      <table>
+        <search>
+          <query>index=windows_logs EventCode=4625
+| timechart span=1h count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Successful Logins from External IPs</title>
+      <table>
+        <search>
+          <query>index=windows_logs EventCode=4624 NOT src_ip=192.168.*
+| table _time, Account_Name, src_ip, ComputerName, Logon_Type</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+    <panel>
+      <title>Top Event IDs</title>
+      <chart>
+        <search>
+          <query>index=windows_logs
+| stats count by EventCode
+| sort -count
+| head 10</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Suspicious Commands</title>
+      <table>
+        <search>
+          <query>index=windows_logs EventCode=4688 (CommandLine="*-enc*" OR CommandLine="*certutil*" OR CommandLine="*lsass*" OR CommandLine="*psexec*" OR CommandLine="*sekurlsa*")
+| table _time, ComputerName, Process, CommandLine</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Persistence</title>
+      <table>
+        <search>
+          <query>index=windows_logs (EventCode=4720 OR EventCode=4732 OR EventCode=4698 OR EventCode=7045)
+| table _time, ComputerName, EventCode, Message
+| sort _time</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+    <panel>
+      <title>Audit Log Cleared</title>
+      <table>
+        <search>
+          <query>index=windows_logs EventCode=1102
+| table _time, ComputerName, Account_Name, src_ip</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>
