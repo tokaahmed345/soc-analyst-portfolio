@@ -88,12 +88,14 @@ partially matches the attacker pattern.
 
 ## Screenshots
 
-- `01-attack-chain-events.png` — Sysmon/process-creation trail: `cmd.exe`
-  executing the task action, followed by `schtasks /query` used to verify it.
-- `02-all-scheduled-tasks-4698.png` — All Event 4698 entries on the host over
-  24h, used to baseline normal vs. suspicious task creation.
-- `03-raw-event-detail.png` — Full raw Event 4698 for `TestTask404`, showing
-  Subject, Task Information, and the task's XML definition.
+**Process trail: the task action executing, then verified via `schtasks /query`**
+![Attack chain events](01-attack-chain-events.png)
+
+**All Event 4698 entries on the host, used to baseline normal vs. suspicious task creation**
+![All scheduled tasks](02-all-scheduled-tasks-4698.png)
+
+**Full raw Event 4698 for `TestTask404` — Subject, Task Information, XML definition**
+![Raw event detail](03-raw-event-detail.png)
 
 ## Tools
 Splunk Enterprise (local), Windows Event Viewer / `wevtutil`, `schtasks`
